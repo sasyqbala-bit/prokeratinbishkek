@@ -1,0 +1,32 @@
+# Local credentials and platform state
+.git
+.vercel
+.openai
+.agents
+.codex
+.env*
+.dev.vars*
+*.pem
+.wrangler
+.sites-runtime
+.vinext
+
+# Dependencies and generated output are recreated by Vercel
+node_modules
+.next
+dist
+out
+coverage
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Workspace files and source archives
+outputs
+work
+*.zip
+*.tar
+*.tar.gz
+*.tgz
