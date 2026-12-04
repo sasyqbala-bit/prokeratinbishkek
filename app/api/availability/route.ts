@@ -1,0 +1,3 @@
+import {getConfig,json,dateLoad} from '../../../lib/server';
+import {slots,today,addDays,validDate,BOOKING_DURATION} from '../../../lib/salon';
+export async function GET(req:Request){try{const p=new URL(req.url).searchParams,date=p.get('date')||'',service=p.get('service')||'',c=await getConfig();if(!validDate(date)||date<today()||date>addDays(today(),60)||!c.services.some(s=>s.id===service))return json({error:'Проверьте дату и услугу.'},400);return json({slots:c.active?slots(c,BOOKING_DURATION,date,await dateLoad(date)):[],active:c.active})}catch{return json({error:'Не удалось загрузить свободное время. Попробуйте ещё раз.'},503)}}
